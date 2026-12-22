@@ -27,6 +27,7 @@ import {
   confirmOrder,
   fetchDashboardStats,
   fetchOrderById,
+  resolveAssetUrl,
 } from "../services/api";
 
 export default function Dashboard() {
@@ -183,7 +184,7 @@ export default function Dashboard() {
                 {selectedOrder.source_type === "image" &&
                   selectedOrder.source_file_path && (
                     <img
-                      src={selectedOrder.source_file_path}
+                      src={resolveAssetUrl(selectedOrder.source_file_path)}
                       alt="Order document"
                       className="max-h-24 w-full object-contain rounded-lg border border-slate-200 bg-slate-50"
                     />
@@ -191,7 +192,7 @@ export default function Dashboard() {
                 {selectedOrder.source_type === "pdf" &&
                   selectedOrder.source_file_path && (
                     <a
-                      href={selectedOrder.source_file_path}
+                      href={resolveAssetUrl(selectedOrder.source_file_path)}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs text-brand-600 font-semibold hover:underline"

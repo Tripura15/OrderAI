@@ -1,9 +1,22 @@
 import axios from "axios";
 
+const API_ORIGIN = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8001"
+).replace(/\/+$/, "");
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "/api",
+  baseURL: API_ORIGIN.endsWith("/api") ? API_ORIGIN : `${API_ORIGIN}/api`,
   timeout: 60000,
 });
+
+export const resolveAssetUrl = (path) => {
+  if (!path) return "";
+  if (path.startsWith("http://") || path.startsWith("https://")) return path;
+  const origin = API_ORIGIN.endsWith("/api")
+    ? API_ORIGIN.slice(0, -4)
+    : API_ORIGIN;
+  return `${origin}${path.startsWith("/") ? path : `/${path}`}`;
+};
 
 export const fetchHealth = async () => (await api.get("/health")).data;
 export const fetchSettings = async () => (await api.get("/settings")).data;

@@ -16,6 +16,16 @@ def create_app() -> FastAPI:
     origins = [
         o.strip() for o in settings.allowed_origins.split(",") if o.strip()
     ]
+    # Include local dev origins and placeholder for deployed Vercel frontend
+    default_origins = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://your-vercel-app.vercel.app",  # Replace with your actual deployed Vercel URL
+    ]
+    for origin in default_origins:
+        if origin not in origins:
+            origins.append(origin)
+
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,

@@ -22,6 +22,7 @@ import {
   fetchCustomers,
   fetchOrderById,
   fetchProducts,
+  resolveAssetUrl,
   updateDraftOrder,
   uploadOrderDocument,
 } from "../services/api";
@@ -338,7 +339,7 @@ export default function NewOrder() {
                 {localPreviewUrl ||
                 (uploadMeta?.source_type === "image" && uploadMeta?.file_url) ? (
                   <img
-                    src={localPreviewUrl || uploadMeta.file_url}
+                    src={localPreviewUrl || resolveAssetUrl(uploadMeta.file_url)}
                     alt="Uploaded order preview"
                     className="max-h-52 rounded-lg object-contain border border-slate-200 bg-white"
                   />
@@ -349,7 +350,7 @@ export default function NewOrder() {
                       PDF Document Loaded
                     </div>
                     <a
-                      href={uploadMeta.file_url}
+                      href={resolveAssetUrl(uploadMeta.file_url)}
                       target="_blank"
                       rel="noreferrer"
                       className="text-xs text-brand-600 underline"
